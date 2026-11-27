@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Design tokens. Direction: a cool paper-and-ink palette with graph-paper dots, one cobalt
+   action colour, amber reserved for "pending". Bricolage Grotesque for names and headings,
+   IBM Plex Sans for reading. Components use these tokens, never raw hex values. */
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-ink: #16213a;
+  --color-muted: #58657f;
+  --color-line: #d9dfea;
+
+  --color-primary: #2547e8;
+  --color-primary-hover: #1b37c0;
+  --color-primary-soft: #e6ebfe;
+  --color-amber: #8a5600;
+  --color-amber-soft: #fdf1d3;
+  --color-teal: #0b7a5e;
+  --color-teal-soft: #dcf3ec;
+  --color-violet: #5b3fc4;
+  --color-violet-soft: #ece7fb;
+  --color-danger: #b8362a;
+  --color-danger-soft: #fbe5e2;
+  --color-slate-soft: #e7ebf2;
+
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+  --radius-tag: 0.375rem;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    background-image: radial-gradient(circle, #d3dae8 1px, transparent 1.2px);
+    background-size: 24px 24px;
+    color: var(--color-ink);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  button:not(:disabled), [role="option"] {
+    cursor: pointer;
+  }
+}
